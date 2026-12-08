@@ -1,0 +1,91 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f5f7;
+  color: #222;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: #2b3a55;
+  color: #fff;
+}
+.toolbar h1 { margin: 0; font-size: 1.2rem; }
+.buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+
+button {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  background: #4f8cff;
+  color: #fff;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+button:hover { background: #3a73e0; }
+button.secondary { background: #6b7a99; }
+button.secondary:hover { background: #55627c; }
+
+#status { font-size: 0.85rem; color: #bde0a6; min-height: 1em; }
+
+/* Desktop: two panes side by side */
+.panes {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  padding: 12px;
+  min-height: 0;          /* lets children scroll instead of growing */
+}
+.pane {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.pane h2 { margin: 0 0 6px; font-size: 0.95rem; color: #555; }
+
+textarea {
+  flex: 1;
+  width: 100%;
+  padding: 12px;
+  font-family: Consolas, monospace;
+  font-size: 0.95rem;
+  border: 1px solid #ccd;
+  border-radius: 6px;
+  resize: none;
+}
+
+/* The preview scrolls on its own */
+.preview {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 16px;
+  background: #fff;
+  border: 1px solid #ccd;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+.preview code {
+  background: #eef0f4;
+  padding: 2px 5px;
+  border-radius: 3px;
+  font-family: Consolas, monospace;
+}
+.preview a { color: #1a5fd0; }
+
+/* Screens below 768px: stack the panes */
+@media (max-width: 767px) {
+  .panes { flex-direction: column; }
+  .pane { flex: 1 1 0; }
+}

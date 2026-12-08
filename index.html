@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MarkdownLite – Live Note Previewer</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="toolbar">
+    <h1>MarkdownLite</h1>
+    <div class="buttons">
+      <button id="saveBtn">Save</button>
+      <button id="copyBtn">Copy HTML</button>
+      <button id="clearBtn">Clear</button>
+      <button id="sampleBtn" class="secondary">Load sample</button>
+      <button id="attackBtn" class="secondary">Load attack strings</button>
+    </div>
+    <span id="status" role="status"></span>
+  </header>
+
+  <main class="panes">
+    <section class="pane">
+      <h2>Write</h2>
+      <textarea id="input" placeholder="Type Markdown here..."></textarea>
+    </section>
+    <section class="pane">
+      <h2>Preview</h2>
+      <div id="preview" class="preview"></div>
+    </section>
+  </main>
+
+  <script src="/js/script.js"></script>
+</body>
+</html>
